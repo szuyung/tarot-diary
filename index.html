@@ -160,7 +160,6 @@ label.f{display:block;margin:12px 0 6px;color:var(--muted);font-size:14px}
 </div>
 
 <footer>
-  塔羅靈數計算方式參考 <a href="https://kendofox.github.io/tarot-numerology/" target="_blank" rel="noopener">塔羅靈數</a>。
   牌圖為 1909 年 Rider–Waite–Smith 塔羅（Pamela Colman Smith 繪製），公有領域，取自 Wikimedia Commons。
   本站程式以 MIT 授權開源；你的生日、日記與抽牌紀錄只存在自己的瀏覽器。
 </footer>
@@ -295,7 +294,6 @@ function majorTile(title,card,about,o={}){
     <div>${tags.join("")}</div>
     <div class="about">${about}</div>
     <div class="kw">${MAJOR_KW[card.value]}</div>
-    <div class="calc"><div>公式：${esc(card.formula)}</div>${card.lines.map(esc).join("<br>")}</div>
   </article>`;
 }
 

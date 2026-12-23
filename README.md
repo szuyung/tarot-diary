@@ -18,9 +18,8 @@
 
 生日、日記、心情與抽牌紀錄只存在你自己裝置的瀏覽器（localStorage），不會上傳到任何伺服器。清除瀏覽器資料會一併刪掉紀錄，請定期匯出備份。
 
-## 計算方式與牌圖來源
+## 牌圖來源
 
-- 塔羅靈數公式參考 [塔羅靈數](https://kendofox.github.io/tarot-numerology/)（固定牌、流年／流月／流日的算法與原網站一致）。
 - 牌圖為 1909 年 Rider–Waite–Smith 塔羅（Pamela Colman Smith 繪製），屬公有領域（Public domain），取自 Wikimedia Commons 的「RWS Tarot 1910」系列檔案，縮小轉為 WebP 內嵌於 `cards-data.js`。注意：1990 年 Universal Waite 重新上色版仍有版權，本專案未使用。
 
 ## 檔案
