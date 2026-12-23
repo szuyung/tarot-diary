@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日塔羅日記</title>
+<meta name="description" content="塔羅靈數每日日記：固定牌、流年／流月／流日、每日三張小牌（上午／下午／晚上）與日記。資料只存在你自己的瀏覽器。">
+<style>
+:root{color-scheme:dark;--bg:#111729;--panel:#1a2238;--panel2:#212b47;--ink:#eef0f6;--muted:#a3abc0;--line:#323c58;--gold:#f0cc45;--red:#e0716b;--accent:#7ea6e0;
+--display:"Noto Serif TC","Songti TC","PMingLiU",serif;--body:system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+:root.light{color-scheme:light;--bg:#e9edf6;--panel:#ffffff;--panel2:#f2f5fc;--ink:#1c2438;--muted:#5a657f;--line:#c9d2e6;--gold:#9a7b12;--red:#b23a34;--accent:#2f5da8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 14px}
+.hrow{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:22px;margin:0;letter-spacing:.08em}
+.spacer{flex:1}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--gold)}
+button.primary{background:var(--gold);color:#1c2438;border-color:var(--gold);font-weight:700}
+button.danger{color:var(--red)}
+button:disabled{opacity:.45;cursor:default}
+main{max-width:960px;margin:0 auto;padding:14px 14px 60px}
+nav.tabs{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+nav.tabs button{flex:1;min-width:76px}
+nav.tabs button.on{background:var(--gold);color:#1c2438;border-color:var(--gold);font-weight:700}
+.datenav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.datenav .dlabel{font-family:var(--display);font-size:18px;font-weight:700}
+input[type=date],input[type=text],select,textarea{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:16px}
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+section.card h2{font-family:var(--display);font-size:18px;margin:0 0 12px;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:560px){.grid3{grid-template-columns:repeat(3,1fr);gap:8px}.tile{padding:8px}.tile .name{font-size:15px}}
+.tile{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.tile.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.tile h3{margin:0 0 8px;font-size:14px;color:var(--muted);font-weight:600;letter-spacing:.1em}
+.tile img{width:100%;max-width:170px;aspect-ratio:240/414;object-fit:cover;border-radius:8px;cursor:zoom-in;background:#0c1120}
+.tile img.rev{transform:rotate(180deg)}
+.tile .fallback{display:none;align-items:center;justify-content:center;aspect-ratio:240/414;max-width:170px;margin:0 auto;border:1px dashed var(--line);border-radius:8px;font-family:var(--display);font-size:20px;padding:10px}
+.tile .name{font-family:var(--display);font-size:18px;font-weight:700;margin-top:8px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin:2px 2px 0;color:var(--muted)}
+.tag.red{color:var(--red);border-color:var(--red)}
+.tag.gold{color:var(--gold);border-color:var(--gold)}
+.about{color:var(--muted);font-size:14px;margin-top:6px}
+.kw{font-size:14px;margin-top:6px}
+.calc{color:var(--muted);font-size:12.5px;margin-top:8px;border-top:1px dashed var(--line);padding-top:7px;text-align:left}
+.path{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--display);font-size:17px;margin-bottom:14px}
+.path .arrow{color:var(--gold)}
+.path .rev{color:var(--red)}
+.moods{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.moods button.on{background:var(--gold);color:#1c2438;border-color:var(--gold);font-weight:700}
+textarea{width:100%;min-height:150px;resize:vertical;line-height:1.7}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.muted{color:var(--muted);font-size:14px}
+.hist{display:flex;flex-direction:column;gap:10px}
+.hitem{display:flex;gap:12px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;text-align:left;width:100%}
+.hitem img{width:38px;aspect-ratio:240/414;object-fit:cover;border-radius:4px}
+.hitem img.rev{transform:rotate(180deg)}
+.hitem .meta{flex:1;min-width:0}
+.hitem .excerpt{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.setup{max-width:520px;margin:8vh auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.setup h2{font-family:var(--display);margin-top:0}
+#modal{position:fixed;inset:0;background:rgba(5,8,18,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+#modal.open{display:flex}
+#modal figure{margin:0;text-align:center}
+#modal img{max-height:82vh;max-width:92vw;border-radius:12px}
+#modal img.rev{transform:rotate(180deg)}
+#modal figcaption{color:#eef0f6;margin-top:10px;font-family:var(--display);font-size:18px}
+footer{max-width:960px;margin:0 auto;padding:0 14px 40px;color:var(--muted);font-size:13px}
+footer a{color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--gold);color:var(--ink);border-radius:999px;padding:9px 18px;display:none;z-index:60}
+.toast.show{display:block}
+label.f{display:block;margin:12px 0 6px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="hrow">
+<h1>每日塔羅日記</h1><div class="spacer"></div>
+<button id="modeBtn" type="button">淺色模式</button>
+</div></header>
+
+<main id="app" hidden>
+  <div class="datenav">
+    <button id="prevDay" type="button">‹ 前一天</button>
+    <span class="dlabel" id="dateLabel"></span>
+    <button id="nextDay" type="button">後一天 ›</button>
+    <button id="todayBtn" type="button">回到今天</button>
+    <div class="spacer"></div>
+    <input type="date" id="datePick" aria-label="選擇日期">
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="today" class="on" type="button">今日</button>
+    <button data-tab="fixed" type="button">固定牌</button>
+    <button data-tab="history" type="button">歷史</button>
+    <button data-tab="settings" type="button">設定</button>
+  </nav>
+
+  <div id="tab-today">
+    <section class="card"><h2>流年・流月・流日</h2><div class="grid" id="flowGrid"></div></section>
+    <section class="card"><h2>今日三張小牌（上午／下午／晚上）</h2>
+      <div id="minorArea"></div>
+    </section>
+    <section class="card"><h2>日記</h2>
+      <div class="moods" id="moods"></div>
+      <textarea id="diaryText" placeholder="寫下今天的心情與紀錄……晚上可以對照三張小牌的節奏，看看實際發生了什麼。"></textarea>
+      <div class="row">
+        <button class="primary" id="saveEntry" type="button">儲存日記</button>
+        <button class="danger" id="deleteEntry" type="button">刪除這天日記</button>
+        <span class="muted" id="entryState"></span>
+      </div>
+    </section>
+  </div>
+
+  <div id="tab-fixed" hidden>
+    <section class="card"><h2>人生路線與固定牌</h2>
+      <div class="path" id="pathLine"></div>
+      <div class="grid" id="fixedGrid"></div>
+      <p class="muted">固定牌由生日算出，一生不變：日主・核心是核心性格，內在考驗（逆位）來自兒時與家庭環境，外在考驗（逆位）面對人際與社會，人生課題是最終方向。出生日大於 22 時另有日主・第二層。</p>
+    </section>
+  </div>
+
+  <div id="tab-history" hidden>
+    <section class="card"><h2>歷史紀錄</h2><div class="hist" id="histList"></div></section>
+  </div>
+
+  <div id="tab-settings" hidden>
+    <section class="card"><h2>設定</h2>
+      <label class="f" for="birthInput">出生年月日（只存在你這台裝置的瀏覽器，不會上傳）</label>
+      <div class="row" style="margin-top:0">
+        <input type="date" id="birthInput">
+        <button class="primary" id="saveBirth" type="button">儲存生日</button>
+      </div>
+      <label class="f">資料備份</label>
+      <div class="row" style="margin-top:0">
+        <button id="exportBtn" type="button">匯出 JSON 備份</button>
+        <button id="importBtn" type="button">匯入 JSON 備份</button>
+        <input type="file" id="importFile" accept="application/json" hidden>
+      </div>
+      <label class="f">危險區</label>
+      <div class="row" style="margin-top:0">
+        <button class="danger" id="clearBtn" type="button">清除全部資料（生日、日記、抽牌）</button>
+      </div>
+      <p class="muted">所有資料只存在你自己的瀏覽器（localStorage），清除瀏覽器資料或換裝置前，請先匯出備份。</p>
+    </section>
+  </div>
+</main>
+
+<div class="setup" id="setup" hidden>
+  <h2>歡迎來到每日塔羅日記</h2>
+  <p>輸入你的出生年月日，就能算出固定牌（日主、人生課題、內在與外在考驗），以及每天的流年、流月、流日牌；每天還可以抽三張小牌看上午／下午／晚上的節奏，並寫日記對照。</p>
+  <p class="muted">生日與日記只存在你這台裝置的瀏覽器裡，不會上傳到任何伺服器。</p>
+  <label class="f" for="setupBirth">出生年月日</label>
+  <div class="row" style="margin-top:0">
+    <input type="date" id="setupBirth">
+    <button class="primary" id="setupBtn" type="button">開始使用</button>
+  </div>
+  <p class="muted" id="setupNote"></p>
+</div>
+
+<footer>
+  塔羅靈數計算方式參考 <a href="https://kendofox.github.io/tarot-numerology/" target="_blank" rel="noopener">塔羅靈數</a>。
+  牌圖為 1909 年 Rider–Waite–Smith 塔羅（Pamela Colman Smith 繪製），公有領域，取自 Wikimedia Commons。
+  本站程式以 MIT 授權開源；你的生日、日記與抽牌紀錄只存在自己的瀏覽器。
+</footer>
+
+<div id="modal" role="dialog" aria-label="牌圖放大"><figure><img id="modalImg" alt=""><figcaption id="modalCap"></figcaption></figure></div>
+<div class="toast" id="toast"></div>
+
+<script src="cards-data.js"></script>
+<script>
+"use strict";
+/* ===== 塔羅靈數計算（與塔羅靈數原網站公式一致） ===== */
+const NAMES=["","魔術師","女祭司","女皇","皇帝","教皇","戀人","戰車","力量","隱者","命運之輪","正義","吊人","死神","節制","惡魔","高塔","星星","月亮","太陽","審判","世界","愚者"];
+const MAJOR_KW=["","主動創造・把想法落地","直覺・安靜聆聽","滋養・豐盛累積","秩序・定下規則","傳承・尋求指引","選擇・關係連結","意志・向前推進","溫柔堅定・馴服情緒","獨處・向內尋光","轉機・順勢而為","公平・看清因果","換個角度・暫停等待","告別舊節奏・騰出空間","調和・耐心融合","慾望與束縛・看清依賴","突變・打破假象","希望・療癒重整","不安與夢境・分辨真假","活力・坦然喜悅","覺醒・回應召喚","圓滿・完成一輪","新的開始・輕裝上路"];
+const digits=n=>String(n).split("").map(Number);
+const digitSum=n=>digits(n).reduce((a,b)=>a+b,0);
+function minus(n){let v=n,t="";while(v>22){v-=22;t+="－22"}return{value:v,text:t?`${n}${t}＝${v}`:""}}
+function across(parts){
+  const total=parts.reduce((a,b)=>a+b,0),s=digitSum(total),r=minus(s);
+  const lines=[`直加 ${parts.join("＋")}＝${total}`,`橫加 ${digits(total).join("＋")}＝${s}`];
+  if(r.text)lines.push(r.text);
+  return{value:r.value,lines};
+}
+function plain(parts){
+  const total=parts.reduce((a,b)=>a+b,0),r=minus(total);
+  const lines=[`${parts.join("＋")}＝${total}`];
+  if(r.text)lines.push(r.text);
+  return{value:r.value,lines};
+}
+function fixedCards(b){
+  const core=minus(b.d);
+  return{
+    core:{value:core.value,formula:b.d>22?"出生日－22":"22 以內直接用出生日",lines:[core.text||`出生日＝${b.d}`]},
+    layer2:b.d>=23?{value:digitSum(b.d),formula:"出生日兩位數相加",lines:[`${digits(b.d).join("＋")}＝${digitSum(b.d)}`]}:null,
+    inner:{...plain([b.m,b.d]),formula:"生月＋生日，超過 22 減 22（不橫加）"},
+    outer:{...across([b.y,b.d]),formula:"生年＋生日直加 → 橫加，超過 22 減 22"},
+    life:{...across([b.y,b.m,b.d]),formula:"生年＋生月＋生日直加 → 橫加，超過 22 減 22"}
+  };
+}
+const isLeap=y=>y%4===0&&(y%100!==0||y%400===0);
+const key=d=>d.y*10000+d.m*100+d.d;
+const birthdayIn=(b,y)=>b.m===2&&b.d===29&&!isLeap(y)?{y,m:3,d:1}:{y,m:b.m,d:b.d};
+const yearCard=(b,y)=>({...across([y,b.m,b.d]),year:y,formula:"年份＋生月＋生日直加 → 橫加，超過 22 減 22"});
+const dayBefore=d=>{const t=new Date(Date.UTC(d.y,d.m-1,d.d)-864e5);return{y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate()}};
+const yearRange=(b,y)=>[birthdayIn(b,y),dayBefore(birthdayIn(b,y+1))];
+function flowCards(b,q){
+  const bk=key(birthdayIn(b,q.y));
+  const year=yearCard(b,key(q)>=bk?q.y:q.y-1);
+  const month=(yn,label,active)=>{
+    const c=plain([yn.value,q.m]);
+    return{value:c.value,formula:"流年數＋月份，超過 22 減 22",lines:[`流年 ${yn.value}＋${q.m} 月＝${yn.value+q.m}`,...c.lines.slice(1)],label,active};
+  };
+  const split=q.y>b.y&&bk>key({y:q.y,m:q.m,d:1})&&bk<=key({y:q.y,m:q.m,d:31});
+  const months=split
+    ?[month(yearCard(b,q.y-1),"生日前",key(q)<bk),month(yearCard(b,q.y),"生日起",key(q)>=bk)]
+    :[month(year,"",true)];
+  const m=months.find(x=>x.active),c=plain([m.value,q.d]);
+  const day={value:c.value,formula:"流月數＋日期，超過 22 減 22",lines:[`流月 ${m.value}＋${q.d} 日＝${m.value+q.d}`,...c.lines.slice(1)]};
+  return{year,months,split,day};
+}
+
+/* ===== 小牌資料 ===== */
+const SUITS=[
+ {id:"wands",name:"權杖",element:"火",theme:"行動與熱情"},
+ {id:"cups",name:"聖杯",element:"水",theme:"情感與關係"},
+ {id:"swords",name:"寶劍",element:"風",theme:"思考與溝通"},
+ {id:"pentacles",name:"錢幣",element:"土",theme:"現實與資源"}
+];
+const RANKS=["","王牌","二","三","四","五","六","七","八","九","十","侍者","騎士","皇后","國王"];
+const RANK_KW=[null,
+ ["新的開始・機會萌芽","能量卡住・起步遲疑"],
+ ["抉擇與平衡・規劃下一步","猶豫不決・計畫停滯"],
+ ["初步成果・向外拓展","進展受阻・合作不順"],
+ ["穩定與休息・守住成果","不安穩・放不下控制"],
+ ["衝突與競爭・面對挑戰","衝突緩和・避開正面交鋒"],
+ ["被肯定・順利前進","肯定延遲・需要自己給自己信心"],
+ ["堅持立場・守住位置","防衛過度・力不從心"],
+ ["快速進展・消息到來","節奏混亂・訊息延遲"],
+ ["接近完成・韌性堅持","疲憊防備・快撐不住"],
+ ["完成與承擔・收尾","負擔過重・需要放下一些"],
+ ["好奇學習・新消息","熱度三分鐘・消息未定案"],
+ ["積極行動・追求目標","衝動急躁・方向反覆"],
+ ["內在成熟・溫柔掌握","情緒內耗・照顧別人忘了自己"],
+ ["外在成熟・遠見領導","控制欲強・聽不進意見"]];
+const POSITIONS=[{id:"morning",label:"上午"},{id:"afternoon",label:"下午"},{id:"evening",label:"晚上"}];
+function minorName(c){const s=SUITS.find(x=>x.id===c.suit);return s.name+RANKS[c.rank]}
+function minorKw(c){return RANK_KW[c.rank][c.reversed?1:0]}
+function drawThree(){
+  const deck=[];
+  for(const s of SUITS)for(let r=1;r<=14;r++)deck.push({suit:s.id,rank:r});
+  const picked=[];
+  while(picked.length<3){
+    const i=Math.floor(Math.random()*deck.length);
+    const c=deck.splice(i,1)[0];
+    picked.push({...c,reversed:Math.random()<0.5});
+  }
+  return picked;
+}
+
+/* ===== 資料存取（localStorage） ===== */
+const LS_KEY="tarot-diary-v1";
+let store={birthDate:null,entries:{},draws:{}};
+try{const raw=localStorage.getItem(LS_KEY);if(raw)store={...store,...JSON.parse(raw)}}catch(e){}
+function saveStore(){try{localStorage.setItem(LS_KEY,JSON.stringify(store))}catch(e){toast("儲存失敗，瀏覽器空間可能已滿")}}
+const MOODS=["很好","不錯","平平","低落","很差"];
+
+/* ===== 工具 ===== */
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const fmt=d=>`${d.y}/${pad(d.m)}/${pad(d.d)}`;
+const iso=d=>`${d.y}-${pad(d.m)}-${pad(d.d)}`;
+function parseISO(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?{y:+m[1],m:+m[2],d:+m[3]}:null}
+function todayLocal(){const t=new Date();return{y:t.getFullYear(),m:t.getMonth()+1,d:t.getDate()}}
+function shiftDay(d,n){const t=new Date(Date.UTC(d.y,d.m-1,d.d+n));return{y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate()}}
+const WEEK=["日","一","二","三","四","五","六"];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let toastTimer=null;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2200)}
+function imgTag(imgKey,name,rev){
+  const src=(window.CARD_IMAGES||{})[imgKey];
+  if(!src)return `<div class="fallback" style="display:flex">${esc(name)}</div>`;
+  return `<img src="${src}" alt="${esc(name)}${rev?"（逆位）":""}" class="${rev?"rev":""}" data-name="${esc(name)}${rev?"（逆位）":""}" data-rev="${rev?1:0}" onerror="this.outerHTML='<div class=&quot;fallback&quot; style=&quot;display:flex&quot;>${esc(name)}</div>'">`;
+}
+function majorTile(title,card,about,o={}){
+  const tags=[];
+  if(o.rev)tags.push('<span class="tag red">逆位</span>');
+  if(o.neg)tags.push('<span class="tag red">自我否定</span>');
+  if(o.now)tags.push('<span class="tag gold">當日適用</span>');
+  return `<article class="tile${o.now?" active":""}">
+    <h3>${esc(title)}</h3>
+    ${imgTag("m"+card.value,NAMES[card.value],o.rev)}
+    <div class="name">${card.value} ${NAMES[card.value]}</div>
+    <div>${tags.join("")}</div>
+    <div class="about">${about}</div>
+    <div class="kw">${MAJOR_KW[card.value]}</div>
+    <div class="calc"><div>公式：${esc(card.formula)}</div>${card.lines.map(esc).join("<br>")}</div>
+  </article>`;
+}
+
+/* ===== 狀態與渲染 ===== */
+let cur=todayLocal();
+let curMood="";
+function birth(){return parseISO(store.birthDate)}
+function render(){
+  const b=birth();
+  $("setup").hidden=!!b;
+  $("app").hidden=!b;
+  if(!b)return;
+  $("birthInput").value=store.birthDate;
+  const wd=WEEK[new Date(Date.UTC(cur.y,cur.m-1,cur.d)).getUTCDay()];
+  const isToday=iso(cur)===iso(todayLocal());
+  $("dateLabel").textContent=`${fmt(cur)}（週${wd}）${isToday?"・今天":""}`;
+  $("datePick").value=iso(cur);
+  renderFlow(b);renderMinor();renderEntry();renderFixed(b);renderHistory(b);
+}
+function renderFlow(b){
+  if(key(cur)<key(b)){$("flowGrid").innerHTML='<p class="muted">這天早於生日，沒有流年／流月／流日。</p>';return}
+  const w=flowCards(b,cur),[from,to]=yearRange(b,w.year.year);
+  $("flowGrid").innerHTML=
+    majorTile(`${w.year.year} 流年`,w.year,`有效期間 ${fmt(from)} 起，${fmt(to)} 止`)+
+    w.months.map(x=>majorTile(`${cur.m} 月流月${x.label?"・"+x.label:""}`,x,`${cur.y} 年 ${cur.m} 月的基調`,{now:w.split&&x.active})).join("")+
+    majorTile(`${cur.d} 日流日`,w.day,`${fmt(cur)} 的主要能量`);
+}
+function renderMinor(){
+  const area=$("minorArea"),dateIso=iso(cur),todayIso=iso(todayLocal());
+  const rec=store.draws[dateIso];
+  if(!rec){
+    if(dateIso===todayIso){
+      area.innerHTML=`<p class="muted">還沒抽今天的三張小牌。抽出後固定不變，晚上寫日記時可以對照上午／下午／晚上的實際節奏。</p>
+      <button class="primary" id="drawBtn" type="button">抽今天的三張小牌</button>`;
+      $("drawBtn").addEventListener("click",()=>{
+        if(store.draws[dateIso]){renderMinor();return}
+        store.draws[dateIso]={cards:drawThree(),drawnAt:new Date().toISOString()};
+        saveStore();renderMinor();renderHistory(birth());toast("已抽好，今天固定這一組");
+      });
+    }else if(dateIso<todayIso){
+      area.innerHTML='<p class="muted">這天沒有抽三張小牌（過去的日期不補抽）。</p>';
+    }else{
+      area.innerHTML='<p class="muted">未來的日期還不能抽，到了當天再來。</p>';
+    }
+    return;
+  }
+  const tiles=rec.cards.map((c,i)=>{
+    const s=SUITS.find(x=>x.id===c.suit);
+    const court=c.rank>=11;
+    return `<article class="tile">
+      <h3>${POSITIONS[i].label}</h3>
+      ${imgTag(c.suit+c.rank,minorName(c),c.reversed)}
+      <div class="name">${minorName(c)}</div>
+      <div><span class="tag${c.reversed?" red":""}">${c.reversed?"逆位":"正位"}</span><span class="tag">${s.element}・${s.theme}</span>${court?'<span class="tag">宮廷牌</span>':""}</div>
+      <div class="kw">${minorKw(c)}</div>
+    </article>`;
+  }).join("");
+  const elems=rec.cards.map(c=>SUITS.find(x=>x.id===c.suit).element).join(" → ");
+  const revCount=rec.cards.filter(c=>c.reversed).length;
+  const rhythm=revCount===0?"三張皆正位，節奏大致順流，照著每個時段的能量走就好。"
+    :revCount===3?"三張皆逆位，今天能量偏內收，適合放慢、整理，不要硬推。"
+    :`有 ${revCount} 張逆位，那個時段能量容易卡住或內化，先觀察再行動。`;
+  area.innerHTML=`<div class="grid3">${tiles}</div>
+    <p class="muted" style="margin-top:12px">元素節奏：${elems}。${rhythm}宮廷牌可以讀成一位人物，或那個時段適合採取的態度。</p>`;
+}
+function renderEntry(){
+  const e=store.entries[iso(cur)];
+  curMood=e?e.mood||"":"";
+  $("diaryText").value=e?e.text||"":"";
+  $("moods").innerHTML=MOODS.map(m=>`<button type="button" data-mood="${m}" class="${m===curMood?"on":""}">${m}</button>`).join("");
+  for(const btn of $("moods").querySelectorAll("button"))btn.addEventListener("click",()=>{
+    curMood=curMood===btn.dataset.mood?"":btn.dataset.mood;
+    for(const b2 of $("moods").querySelectorAll("button"))b2.classList.toggle("on",b2.dataset.mood===curMood);
+  });
+  $("entryState").textContent=e?`已儲存${e.updatedAt?"（"+new Date(e.updatedAt).toLocaleString("zh-TW")+"）":""}`:"這天還沒寫日記";
+  $("deleteEntry").disabled=!e;
+}
+function renderFixed(b){
+  const f=fixedCards(b);
+  const step=(c,rev)=>`<span class="${rev?"rev":""}">${c.value} ${NAMES[c.value]}${rev?"（逆）":""}</span>`;
+  $("pathLine").innerHTML=[step(f.core),step(f.inner,true),step(f.outer,true),step(f.life)].join('<span class="arrow">→</span>');
+  $("fixedGrid").innerHTML=
+    majorTile("日主・核心",f.core,"核心性格")+
+    (f.layer2?majorTile("日主・第二層",f.layer2,"雙重性格"):"")+
+    majorTile("內在考驗",f.inner,"兒時、家庭、成長環境",{rev:true,neg:f.inner.value===f.core.value})+
+    majorTile("外在考驗",f.outer,"人際關係、社會地位、階級",{rev:true})+
+    majorTile("人生課題",f.life,"人生最終方向、保護神、依託");
+}
+function renderHistory(b){
+  const dates=[...new Set([...Object.keys(store.entries),...Object.keys(store.draws)])].sort().reverse();
+  if(!dates.length){$("histList").innerHTML='<p class="muted">還沒有紀錄。抽了三張小牌或寫了日記之後，會出現在這裡。</p>';return}
+  $("histList").innerHTML=dates.map(ds=>{
+    const d=parseISO(ds),e=store.entries[ds],dr=store.draws[ds];
+    let flowImg="";
+    if(b&&key(d)>=key(b)){
+      const fd=flowCards(b,d).day;
+      flowImg=imgTag("m"+fd.value,NAMES[fd.value],false);
+    }
+    const minorImgs=dr?dr.cards.map(c=>imgTag(c.suit+c.rank,minorName(c),c.reversed)).join(""):"";
+    const wd=WEEK[new Date(Date.UTC(d.y,d.m-1,d.d)).getUTCDay()];
+    return `<button class="hitem" type="button" data-date="${ds}">
+      ${flowImg}${minorImgs}
+      <span class="meta"><strong>${fmt(d)}（週${wd}）</strong>${e&&e.mood?`・心情：${esc(e.mood)}`:""}${dr?"・已抽三張小牌":""}
+      <div class="excerpt">${e&&e.text?esc(e.text):"（沒有日記文字）"}</div></span>
+    </button>`;
+  }).join("");
+  for(const item of $("histList").querySelectorAll(".hitem"))item.addEventListener("click",()=>{
+    cur=parseISO(item.dataset.date);switchTab("today");render();window.scrollTo({top:0,behavior:"smooth"});
+  });
+}
+function switchTab(name){
+  for(const btn of $("tabs").querySelectorAll("button"))btn.classList.toggle("on",btn.dataset.tab===name);
+  for(const t of["today","fixed","history","settings"])$("tab-"+t).hidden=t!==name;
+}
+
+/* ===== 事件 ===== */
+for(const btn of $("tabs").querySelectorAll("button"))btn.addEventListener("click",()=>switchTab(btn.dataset.tab));
+$("prevDay").addEventListener("click",()=>{cur=shiftDay(cur,-1);render()});
+$("nextDay").addEventListener("click",()=>{cur=shiftDay(cur,1);render()});
+$("todayBtn").addEventListener("click",()=>{cur=todayLocal();render()});
+$("datePick").addEventListener("change",e=>{const d=parseISO(e.target.value);if(d){cur=d;render()}});
+$("saveEntry").addEventListener("click",()=>{
+  const text=$("diaryText").value.trim();
+  if(!text&&!curMood){toast("先寫一點內容或選心情再儲存");return}
+  store.entries[iso(cur)]={mood:curMood,text,updatedAt:new Date().toISOString()};
+  saveStore();renderEntry();renderHistory(birth());toast("日記已儲存");
+});
+$("deleteEntry").addEventListener("click",()=>{
+  if(!store.entries[iso(cur)])return;
+  if(!confirm(`確定刪除 ${fmt(cur)} 的日記嗎？`))return;
+  delete store.entries[iso(cur)];saveStore();renderEntry();renderHistory(birth());toast("已刪除");
+});
+function validBirth(s){
+  const d=parseISO(s);
+  if(!d)return null;
+  const days=new Date(Date.UTC(d.y,d.m,0)).getUTCDate();
+  if(d.y<1900||d.y>2099||d.m<1||d.m>12||d.d<1||d.d>days)return null;
+  return d;
+}
+$("setupBtn").addEventListener("click",()=>{
+  const v=$("setupBirth").value;
+  if(!validBirth(v)){$("setupNote").textContent="請選擇正確的出生年月日（1900～2099 年）。";return}
+  store.birthDate=v;saveStore();cur=todayLocal();render();toast("設定完成，歡迎開始寫日記");
+});
+$("saveBirth").addEventListener("click",()=>{
+  const v=$("birthInput").value;
+  if(!validBirth(v)){toast("請選擇正確的出生年月日（1900～2099 年）");return}
+  store.birthDate=v;saveStore();render();toast("生日已更新，固定牌已重新計算");
+});
+$("exportBtn").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify({app:"tarot-diary",version:1,exportedAt:new Date().toISOString(),data:store},null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=`tarot-diary-backup-${iso(todayLocal())}.json`;
+  a.click();URL.revokeObjectURL(a.href);
+});
+$("importBtn").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",e=>{
+  const file=e.target.files[0];if(!file)return;
+  file.text().then(t=>{
+    try{
+      const j=JSON.parse(t),data=j.data||j;
+      if(typeof data!=="object"||data===null)throw new Error("bad");
+      if(!confirm("匯入會覆蓋目前瀏覽器裡的生日、日記與抽牌紀錄，確定嗎？"))return;
+      store={birthDate:data.birthDate||null,entries:data.entries||{},draws:data.draws||{}};
+      saveStore();cur=todayLocal();render();toast("備份已匯入");
+    }catch(err){toast("匯入失敗：不是有效的備份檔")}
+    e.target.value="";
+  });
+});
+$("clearBtn").addEventListener("click",()=>{
+  if(!confirm("確定清除全部資料嗎？生日、日記與抽牌紀錄都會消失，無法復原。"))return;
+  if(!confirm("再確認一次：真的要全部清除嗎？建議先匯出備份。"))return;
+  store={birthDate:null,entries:{},draws:{}};
+  try{localStorage.removeItem(LS_KEY)}catch(e){}
+  render();toast("已清除全部資料");
+});
+document.addEventListener("click",e=>{
+  const img=e.target.closest(".tile img");
+  if(img){
+    $("modalImg").src=img.src;
+    $("modalImg").className=img.dataset.rev==="1"?"rev":"";
+    $("modalCap").textContent=img.dataset.name||img.alt;
+    $("modal").classList.add("open");
+  }else if(e.target.id==="modal"||e.target.closest("#modal figure")){
+    $("modal").classList.remove("open");
+  }
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").classList.remove("open")});
+function setMode(light){
+  document.documentElement.classList.toggle("light",light);
+  $("modeBtn").textContent=light?"深色模式":"淺色模式";
+}
+try{setMode(localStorage.getItem("tarot-diary-mode")==="light")}catch(e){}
+$("modeBtn").addEventListener("click",()=>{
+  const light=!document.documentElement.classList.contains("light");
+  setMode(light);
+  try{localStorage.setItem("tarot-diary-mode",light?"light":"dark")}catch(e){}
+});
+render();
+</script>
+</body>
+</html>
